@@ -276,8 +276,20 @@
         </div>
         <div class="hr"></div>
         <div class="sec-divider">Brief / Bối cảnh dự án</div>
-        <div class="fg"><label>Brief (EN)</label><textarea id="p-brief-en" rows="4" placeholder="Client, target audience, goal, tone, budget…"></textarea></div>
-        <div class="fg"><label>Brief (VI)</label><textarea id="p-brief-vi" rows="4" placeholder="Khách hàng, đối tượng, mục tiêu, tone, ngân sách…"></textarea></div>
+        <div class="fg">
+          <label><span class="lang-badge vi" style="margin-right:4px">VI</span> Brief</label>
+          <div class="wysiwyg-wrap" id="wrap-p-brief-vi">
+            <div class="wysiwyg-toolbar" id="tb-p-brief-vi"></div>
+            <div class="wysiwyg-editor compact" id="p-brief-vi" contenteditable="true" data-placeholder="Khách hàng, đối tượng, mục tiêu, tone, ngân sách…"></div>
+          </div>
+        </div>
+        <div class="fg">
+          <label><span class="lang-badge en" style="margin-right:4px">EN</span> Brief</label>
+          <div class="wysiwyg-wrap" id="wrap-p-brief-en">
+            <div class="wysiwyg-toolbar" id="tb-p-brief-en"></div>
+            <div class="wysiwyg-editor compact" id="p-brief-en" contenteditable="true" data-placeholder="Client, target audience, goal, tone, budget…"></div>
+          </div>
+        </div>
         <div class="fg-row" style="align-items:center;margin-top:16px;padding:12px;background:var(--bg);border-radius:6px;border:1px solid var(--border)">
           <span style="font-size:14px;font-weight:600">Hiển thị dự án trên Website</span>
           <label class="toggle-switch" style="margin-left:auto">
@@ -431,7 +443,11 @@
 // WYSIWYG ENGINE
 // ═══════════════════════════════════════════════════════
 
+// Full-featured editors: blog posts + portfolio "copy mẫu"
 const WYSIWYG_IDS = ['b-content-en','b-content-vi','p-copy-vi','p-copy-en'];
+// Lightweight editors (bold/italic/strike/link only): brief fields.
+// Ad-version primary text / caption editors are added dynamically (see setupVerEditor).
+const WYSIWYG_SIMPLE_IDS = ['p-brief-en','p-brief-vi'];
 
 // Per-editor: saved selection range (so toolbar clicks don't lose it)
 const _wySel = {};
@@ -454,14 +470,26 @@ const WY_ACTIONS = [
   { id:'clear', label:'✕',              title:'Xóa định dạng',             cmd:'removeFormat', className:'wy-clear' },
 ];
 
+// Reduced toolbar for short fields (brief, ad copy): just inline emphasis + link.
+const WY_ACTIONS_SIMPLE = [
+  { id:'bold',  label:'<b>B</b>',         title:'In đậm (Ctrl+B)',          cmd:'bold' },
+  { id:'italic',label:'<i>I</i>',         title:'In nghiêng (Ctrl+I)',      cmd:'italic' },
+  { id:'strike',label:'<s>S</s>',         title:'Gạch ngang',               cmd:'strikeThrough' },
+  { sep:true },
+  { id:'link',  label:'🔗',              title:'Thêm link',                 action:'link' },
+  { id:'clear', label:'✕',              title:'Xóa định dạng',             cmd:'removeFormat', className:'wy-clear' },
+];
+
 function buildAllToolbars() {
-  WYSIWYG_IDS.forEach(id => buildWyToolbar('tb-'+id, id));
+  WYSIWYG_IDS.forEach(id => buildWyToolbar('tb-'+id, id, WY_ACTIONS));
+  WYSIWYG_SIMPLE_IDS.forEach(id => buildWyToolbar('tb-'+id, id, WY_ACTIONS_SIMPLE));
 }
 
-function buildWyToolbar(tbId, edId) {
+function buildWyToolbar(tbId, edId, actions) {
+  actions = actions || WY_ACTIONS;
   const tb = document.getElementById(tbId);
   if (!tb) return;
-  tb.innerHTML = WY_ACTIONS.map(a => {
+  tb.innerHTML = actions.map(a => {
     if (a.sep) return '<div class="wy-sep"></div>';
     // Use click (not mousedown) — editor blur → selection saved first, then click fires
     return `<button type="button" class="wy-btn${a.className?' '+a.className:''}" title="${a.title}"
@@ -623,7 +651,14 @@ function _wyUpdateState(edId) {
 
 // ── Attach per-editor keyboard listeners ──
 function initWysiwygListeners() {
-  WYSIWYG_IDS.forEach(id => {
+  WYSIWYG_IDS.concat(WYSIWYG_SIMPLE_IDS).forEach(id => initWysiwygListenersFor(id));
+}
+
+// Same as above, but for a single editor id — used for dynamically-created
+// editors (e.g. ad-version primary text / caption fields) that don't exist
+// yet when initWysiwygListeners() first runs.
+function initWysiwygListenersFor(id) {
+  (() => {
     const ed = document.getElementById(id);
     if (!ed) return;
 
@@ -698,7 +733,7 @@ function initWysiwygListeners() {
         }
       }
     });
-  });
+  })();
 }
 
 // ── MARKDOWN → HTML (for loading into editor) ──
@@ -830,6 +865,20 @@ function wyGv(id) {
 // MARKDOWN RENDERER (preview reuses mdToHtml)
 // ═══════════════════════════════════════════════════════
 function renderMd(raw) { return mdToHtml(raw); }
+
+// Inline-only markdown formatter (bold/italic/strike/link + line breaks) —
+// used for short fields edited with the simple toolbar (brief, ad copy),
+// so preview doesn't wrap them in block-level <p>/<h2>/etc.
+function mdInline(raw) {
+  if (!raw) return '';
+  return String(raw).split('\n').map(line => h(line)
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/~~(.*?)~~/g,'<s>$1</s>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/`(.*?)`/g,'<code>$1</code>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+  ).join('<br>');
+}
 
 // ═══════════════════════════════════════════════════════
 // DATA
@@ -1033,7 +1082,7 @@ function openPortEd(id) {
   sv('p-type-en',p?.type?.en||''); sv('p-type-vi',p?.type?.vi||'');
   sv('p-title-en',p?.title?.en||''); sv('p-title-vi',p?.title?.vi||'');
   sv('p-meta',p?.meta||'');
-  sv('p-brief-en',p?.brief?.en||''); sv('p-brief-vi',p?.brief?.vi||'');
+  wySv('p-brief-en',p?.brief?.en||''); wySv('p-brief-vi',p?.brief?.vi||'');
   wySv('p-copy-vi', p?.copyVI||'');
   wySv('p-copy-en', p?.copyEN||'');
   sv('p-breakdown-vi', p?.breakdownVI || p?.breakdown || '');
@@ -1100,7 +1149,31 @@ function toggleResultsLang() {
 function renderAdVersionsList(versions) {
   const list = document.getElementById('ad-versions-list');
   list.innerHTML = '';
-  (versions||[]).forEach((v, i) => list.appendChild(buildAdVersionCard(v, i)));
+  (versions||[]).forEach((v, i) => {
+    const card = buildAdVersionCard(v, i);
+    list.appendChild(card);
+    initVersionWysiwyg(card, v, i);
+  });
+}
+
+// Build (or rebuild) the WYSIWYG toolbars for a version card's rich-text
+// fields — must run AFTER the card is attached to the document, since
+// getElementById only finds elements in the live DOM.
+function initVersionWysiwyg(card, v, i) {
+  const isFb = v.platform !== 'insta';
+  if (isFb) {
+    setupVerEditor(`ver-primary-vi-${i}`, v.primaryTextVI ?? v.primaryText ?? '');
+    setupVerEditor(`ver-primary-en-${i}`, v.primaryTextEN ?? v.primaryText ?? '');
+  } else {
+    setupVerEditor(`ver-caption-vi-${i}`, v.captionVI ?? v.caption ?? v.primaryTextVI ?? v.primaryText ?? '');
+    setupVerEditor(`ver-caption-en-${i}`, v.captionEN ?? v.caption ?? v.primaryTextEN ?? v.primaryText ?? '');
+  }
+}
+
+function setupVerEditor(id, mdVal) {
+  buildWyToolbar('tb-'+id, id, WY_ACTIONS_SIMPLE);
+  initWysiwygListenersFor(id);
+  wySv(id, mdVal);
 }
 
 function buildAdVersionCard(v, i) {
@@ -1143,8 +1216,18 @@ function buildAdVersionCard(v, i) {
         <input value="${h(v.pageName||'')}" placeholder="Tên fanpage..." oninput="saveVersionField(${i},'pageName',this.value)">
       </div>
       <div class="fg">
-        <label>Primary Text (nội dung bài đăng)</label>
-        <textarea rows="4" placeholder="Nội dung quảng cáo..." oninput="saveVersionField(${i},'primaryText',this.value)">${h(v.primaryText||'')}</textarea>
+        <label><span class="lang-badge vi" style="margin-right:4px">VI</span> Primary Text (nội dung bài đăng)</label>
+        <div class="wysiwyg-wrap" id="wrap-ver-primary-vi-${i}">
+          <div class="wysiwyg-toolbar" id="tb-ver-primary-vi-${i}"></div>
+          <div class="wysiwyg-editor compact" id="ver-primary-vi-${i}" contenteditable="true" data-placeholder="Nội dung quảng cáo (Tiếng Việt)..."></div>
+        </div>
+      </div>
+      <div class="fg">
+        <label><span class="lang-badge en" style="margin-right:4px">EN</span> Primary Text</label>
+        <div class="wysiwyg-wrap" id="wrap-ver-primary-en-${i}">
+          <div class="wysiwyg-toolbar" id="tb-ver-primary-en-${i}"></div>
+          <div class="wysiwyg-editor compact" id="ver-primary-en-${i}" contenteditable="true" data-placeholder="Ad copy content (English)..."></div>
+        </div>
       </div>
       <div class="fg-row">
         <div class="fg"><label>Link URL</label><input value="${h(v.linkUrl||'')}" placeholder="yourbrand.vn" oninput="saveVersionField(${i},'linkUrl',this.value)"></div>
@@ -1160,8 +1243,18 @@ function buildAdVersionCard(v, i) {
         <input value="${h(v.username||'')}" placeholder="@username" oninput="saveVersionField(${i},'username',this.value)">
       </div>
       <div class="fg">
-        <label>Caption</label>
-        <textarea rows="4" placeholder="Caption quảng cáo Instagram..." oninput="saveVersionField(${i},'caption',this.value)">${h(v.caption||v.primaryText||'')}</textarea>
+        <label><span class="lang-badge vi" style="margin-right:4px">VI</span> Caption</label>
+        <div class="wysiwyg-wrap" id="wrap-ver-caption-vi-${i}">
+          <div class="wysiwyg-toolbar" id="tb-ver-caption-vi-${i}"></div>
+          <div class="wysiwyg-editor compact" id="ver-caption-vi-${i}" contenteditable="true" data-placeholder="Caption quảng cáo Instagram (Tiếng Việt)..."></div>
+        </div>
+      </div>
+      <div class="fg">
+        <label><span class="lang-badge en" style="margin-right:4px">EN</span> Caption</label>
+        <div class="wysiwyg-wrap" id="wrap-ver-caption-en-${i}">
+          <div class="wysiwyg-toolbar" id="tb-ver-caption-en-${i}"></div>
+          <div class="wysiwyg-editor compact" id="ver-caption-en-${i}" contenteditable="true" data-placeholder="Instagram ad caption (English)..."></div>
+        </div>
       </div>
       <div class="fg">
         <label>Link URL</label>
@@ -1206,13 +1299,17 @@ function collectAdVersions() {
       linkUrl:     Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('.vn')||el.placeholder.includes('.com'))?.value || '',
     };
     if (isFb) {
-      obj.pageName    = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('fanpage'))?.value || '';
-      obj.primaryText = card.querySelector('textarea')?.value || '';
-      obj.linkTitle   = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('trang'))?.value || '';
-      obj.linkDesc    = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('ngắn'))?.value || '';
+      obj.pageName      = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('fanpage'))?.value || '';
+      obj.primaryTextVI = wyGv(`ver-primary-vi-${i}`);
+      obj.primaryTextEN = wyGv(`ver-primary-en-${i}`);
+      obj.primaryText   = obj.primaryTextEN || obj.primaryTextVI || ''; // legacy fallback field
+      obj.linkTitle     = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('trang'))?.value || '';
+      obj.linkDesc      = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('ngắn'))?.value || '';
     } else {
-      obj.username = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('@'))?.value || '';
-      obj.caption  = card.querySelector('textarea')?.value || '';
+      obj.username    = Array.from(card.querySelectorAll('input')).find(el=>el.placeholder.includes('@'))?.value || '';
+      obj.captionVI    = wyGv(`ver-caption-vi-${i}`);
+      obj.captionEN    = wyGv(`ver-caption-en-${i}`);
+      obj.caption      = obj.captionEN || obj.captionVI || ''; // legacy fallback field
     }
     result.push(obj);
   });
@@ -1226,6 +1323,7 @@ function rebuildVersionCard(idx) {
   if (cards[idx]) {
     const newCard = buildAdVersionCard(versions[idx], idx);
     cards[idx].replaceWith(newCard);
+    initVersionWysiwyg(newCard, versions[idx], idx);
   }
 }
 
@@ -1234,7 +1332,7 @@ function addAdVersion() {
   // Determine default platform based on what's checked
   const hasFb = document.getElementById('p-plat-fb').checked;
   const defPlatform = hasFb ? 'fb' : 'insta';
-  versions.push({ platform: defPlatform, label: '', primaryText: '', caption: '', imageLabel: '', ctaText: '' });
+  versions.push({ platform: defPlatform, label: '', primaryTextEN: '', primaryTextVI: '', captionEN: '', captionVI: '', imageLabel: '', ctaText: '' });
   renderAdVersionsList(versions);
 }
 
@@ -1417,7 +1515,7 @@ function savePort() {
     type:{en:gv('p-type-en')||'Copy',vi:gv('p-type-vi')||'Copy'},
     title:{en:gv('p-title-en'),vi:gv('p-title-vi')},
     meta:gv('p-meta'),
-    brief:{en:gv('p-brief-en'),vi:gv('p-brief-vi')},
+    brief:{en:wyGv('p-brief-en'),vi:wyGv('p-brief-vi')},
     copyVI: htmlToMd(document.getElementById('p-copy-vi')?.innerHTML||''),
     copyEN: htmlToMd(document.getElementById('p-copy-en')?.innerHTML||''),
     breakdownVI:gv('p-breakdown-vi'), breakdownEN:gv('p-breakdown-en'),
@@ -1455,7 +1553,7 @@ function buildCSHTML(p, lang) {
     : '';
 
   let html = `<div class="cs-type-tag">${h(typeLabel)}</div><div class="cs-title">${h(titleLabel)}</div>`;
-  if (brief) html += `<div class="cs-section"><div class="cs-section-head">${isVI?'Bối cảnh':'Brief'}</div><div class="cs-brief">${h(brief)}</div></div>`;
+  if (brief) html += `<div class="cs-section"><div class="cs-section-head">${isVI?'Bối cảnh':'Brief'}</div><div class="cs-brief">${mdInline(brief)}</div></div>`;
   if (copyHTML) html += `<div class="cs-section"><div class="cs-section-head">${isVI?'Bài viết':'The Copy'}</div><div class="cs-copy-box">${copyHTML}</div></div>`;
   if (bkHTML) html += `<div class="cs-section"><div class="cs-section-head">Copywriting Breakdown</div><ul class="cs-bk-list">${bkHTML}</ul></div>`;
   if (!brief&&!copyHTML&&!bkHTML) html += `<div class="cs-empty">Chưa có nội dung case study. Nhấn "Chỉnh sửa" để thêm vào.</div>`;

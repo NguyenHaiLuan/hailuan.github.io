@@ -33,6 +33,14 @@
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   }
 
+  // Inline-only markdown (bold/italic/strike/link + line breaks), no block
+  // elements — used for short fields edited with the simple toolbar
+  // (Brief, ad copy primary text / caption).
+  function formatInline(raw) {
+    if (!raw) return '';
+    return String(raw).split('\n').map(inlineFmt).join('<br>');
+  }
+
   function renderMd(raw) {
     if (!raw) return '';
     var lines = raw.split('\n');
@@ -395,9 +403,10 @@
     };
 
     /* ── MOCKUP BUILDERS ── */
-    function buildFbMock(v) {
+    function buildFbMock(v, isVI) {
       var init = v.pageName ? v.pageName.charAt(0).toUpperCase() : 'HL';
-      var body = esc(v.primaryText || '').replace(/\n/g, '<br>');
+      var raw  = isVI ? (v.primaryTextVI || v.primaryText || '') : (v.primaryTextEN || v.primaryText || '');
+      var body = formatInline(raw);
       var cta  = esc(v.ctaText || 'Learn More');
       return '<div class="fb-mock">' +
         '<div class="fb-mock-head">' +
@@ -417,9 +426,11 @@
         '</div>';
     }
 
-    function buildIgMock(v) {
+    function buildIgMock(v, isVI) {
       var init    = v.username ? v.username.charAt(0).toUpperCase() : 'H';
-      var caption = esc(v.caption || v.primaryText || '').replace(/\n/g,'<br>');
+      var rawCap  = isVI ? (v.captionVI || v.caption || v.primaryTextVI || v.primaryText || '')
+                          : (v.captionEN || v.caption || v.primaryTextEN || v.primaryText || '');
+      var caption = formatInline(rawCap);
       var cta     = esc(v.ctaText || 'Learn More');
       return '<div class="ig-mock">' +
         '<div class="ig-mock-head">' +
@@ -473,7 +484,7 @@
 
       if (brief) {
         html += '<div class="modal-sec"><h4>' + (isVI?'Bối cảnh':'Brief') + '</h4>' +
-                '<p class="brief-text">' + esc(brief) + '</p></div>';
+                '<p class="brief-text">' + formatInline(brief) + '</p></div>';
       }
 
       if (copy) {
@@ -503,11 +514,11 @@
                 return '<button class="cs-ver-tab' + (i===0?' active':'') + '" onclick="hlVerTab(this,' + i + ',this.closest(\'.cs-platform-pane\'))">' + esc(v.label||('Ver. '+(i+1))) + '</button>';
               }).join('');
               var vpanes = fbV.map(function(v,i){
-                return '<div class="hl-ver-pane" style="display:' + (i===0?'block':'none') + '">' + buildFbMock(v) + '</div>';
+                return '<div class="hl-ver-pane" style="display:' + (i===0?'block':'none') + '">' + buildFbMock(v, isVI) + '</div>';
               }).join('');
               inner = '<div class="cs-ver-tabs">' + vtabs + '</div>' + vpanes;
             } else if (fbV.length === 1) {
-              inner = buildFbMock(fbV[0]);
+              inner = buildFbMock(fbV[0], isVI);
             } else {
               inner = '<p style="color:var(--muted);font-style:italic;padding:.5rem 0">Chưa có nội dung FB Ads.</p>';
             }
@@ -524,11 +535,11 @@
                 return '<button class="cs-ver-tab' + (i===0?' active':'') + '" style="border-color:#c13584;color:#c13584" onclick="hlVerTab(this,' + i + ',this.closest(\'.cs-platform-pane\'))">' + esc(v.label||('Ver. '+(i+1))) + '</button>';
               }).join('');
               var vpanes2 = igV.map(function(v,i){
-                return '<div class="hl-ver-pane" style="display:' + (i===0?'block':'none') + '">' + buildIgMock(v) + '</div>';
+                return '<div class="hl-ver-pane" style="display:' + (i===0?'block':'none') + '">' + buildIgMock(v, isVI) + '</div>';
               }).join('');
               inner2 = '<div class="cs-ver-tabs">' + vtabs2 + '</div>' + vpanes2;
             } else if (igV.length === 1) {
-              inner2 = buildIgMock(igV[0]);
+              inner2 = buildIgMock(igV[0], isVI);
             } else {
               inner2 = '<p style="color:var(--muted);font-style:italic;padding:.5rem 0">Chưa có nội dung Instagram Ads.</p>';
             }
