@@ -5,10 +5,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hải Luân — Copywriter</title>
+  <script>
+    // Apply saved theme/dark-mode before first paint to avoid a flash of the wrong colors.
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        var cms = localStorage.getItem('hl_cms');
+        if (cms) {
+          var data = JSON.parse(cms);
+          if (data && data.settings && data.settings.colorTheme === 'classic') {
+            document.documentElement.classList.add('theme-classic');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -48,6 +63,23 @@
 
   <!-- HERO -->
   <section id="hero">
+    <div class="hero-edit-wrap">
+      <div data-en-b>
+        <div class="hero-edit">
+          <span class="hero-edit-tag">Live edit</span>
+          <div class="hero-edit-line"><s class="edit-old">"We're passionate about delivering quality."</s></div>
+          <div class="hero-edit-line"><span class="edit-arrow">↳</span><mark class="edit-new">So is every homepage on the internet.</mark></div>
+        </div>
+      </div>
+      <div data-vi-b>
+        <div class="hero-edit">
+          <span class="hero-edit-tag">Sửa trực tiếp</span>
+          <div class="hero-edit-line"><s class="edit-old">"Chúng tôi luôn tận tâm mang đến chất lượng tốt nhất."</s></div>
+          <div class="hero-edit-line"><span class="edit-arrow">↳</span><mark class="edit-new">Website nào cũng nói vậy.</mark></div>
+        </div>
+      </div>
+    </div>
+
     <div class="hero-badge">
       <span data-en>Open to projects</span><span data-vi>Đang nhận dự án</span>
     </div>
@@ -72,9 +104,10 @@
         gì</strong> — và làm sao dùng câu chữ để khiến họ hành động?
     </p>
     <div class="hero-cta">
-      <a href="#portfolio" class="btn btn-primary"><span data-en>See my work →</span><span data-vi>Xem portfolio
+      <a href="#portfolio" class="btn btn-primary"><span data-en>See the proof →</span><span data-vi>Xem sản phẩm
           →</span></a>
-      <a href="#contact" class="btn btn-secondary"><span data-en>Let's talk</span><span data-vi>Trò chuyện</span></a>
+      <a href="#contact" class="btn btn-secondary"><span data-en>Start a project</span><span data-vi>Bắt đầu dự
+          án</span></a>
     </div>
     <div class="hero-scroll">
       <div class="scroll-bar"></div>
@@ -82,6 +115,35 @@
     </div>
     <div class="hero-deco">HL</div>
   </section>
+
+  <!-- PROOF STRIP — disabled until there are real client results (current case
+       studies are sample/practice work, not real projects). Re-enable by
+       removing this comment wrapper once genuine numbers are available.
+  <section id="proof">
+    <div class="proof-inner">
+      <div class="proof-item reveal">
+        <div class="proof-n">+120<span class="proof-unit">%</span></div>
+        <div class="proof-l" data-en>Engagement, coffee brand community</div>
+        <div class="proof-l" data-vi>Tương tác, cộng đồng coffee brand</div>
+      </div>
+      <div class="proof-item reveal">
+        <div class="proof-n">42<span class="proof-unit">%</span></div>
+        <div class="proof-l" data-en>Open rate, welcome email sequence</div>
+        <div class="proof-l" data-vi>Tỉ lệ mở, chuỗi email chào mừng</div>
+      </div>
+      <div class="proof-item reveal">
+        <div class="proof-n">15<span class="proof-unit">%</span></div>
+        <div class="proof-l" data-en>Click-to-sale, same email sequence</div>
+        <div class="proof-l" data-vi>Tỉ lệ click-mua, cùng chuỗi email</div>
+      </div>
+      <div class="proof-item reveal">
+        <div class="proof-n">+40<span class="proof-unit">%</span></div>
+        <div class="proof-l" data-en>In-store foot traffic, same brand</div>
+        <div class="proof-l" data-vi>Lượt khách ghé cửa hàng, cùng brand</div>
+      </div>
+    </div>
+  </section>
+  -->
 
   <hr class="div">
 

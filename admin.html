@@ -55,6 +55,20 @@
         <h4>🚀 Workflow</h4>
         <p>Chỉnh sửa nội dung → <strong>Lưu tất cả</strong> → trang Xuất/Import tải về <code>hl-portfolio-data.json</code> → commit vào git repo. Site tự đọc file JSON và render nội dung mới.</p>
       </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><div class="card-title">🎨 Bộ màu website</div></div>
+        <div class="card-body" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <button class="theme-swatch-btn" id="theme-btn-new" onclick="setColorTheme('new')">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#C81E3A 50%,#FFE066 50%)"></span>
+            Mới — Ink &amp; Paper (đỏ + giấy)
+          </button>
+          <button class="theme-swatch-btn" id="theme-btn-classic" onclick="setColorTheme('classic')">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#1b61c9 50%,#eef2fb 50%)"></span>
+            Cũ — Xanh dương cổ điển
+          </button>
+          <span style="font-size:12px;color:var(--muted)">Áp dụng cho cả light &amp; dark mode trên trang chủ. Nhớ bấm <strong>Lưu tất cả</strong> rồi xuất JSON sau khi đổi.</span>
+        </div>
+      </div>
       <div class="stat-grid">
         <div class="stat-card"><span class="stat-icon">📝</span><div class="stat-n" id="db-bc">0</div><div class="stat-l">Bài Blog</div></div>
         <div class="stat-card"><span class="stat-icon">🗂️</span><div class="stat-n" id="db-pc">0</div><div class="stat-l">Dự án mẫu</div></div>
@@ -890,19 +904,28 @@ let _prevBlogId = null, _prevPortId = null, _csLang = 'en';
 async function initData() {
   try {
     const c = localStorage.getItem('hl_cms');
-    if (c) { D = JSON.parse(c); renderDash(); buildAllToolbars(); initWysiwygListeners(); return; }
+    if (c) { D = JSON.parse(c); if (!D.settings) D.settings = { colorTheme: 'new' }; renderDash(); buildAllToolbars(); initWysiwygListeners(); return; }
   } catch(e){}
   try {
     const r = await fetch('hl-portfolio-data.json');
     if (r.ok) {
       D = await r.json();
+      if (!D.settings) D.settings = { colorTheme: 'new' };
       localStorage.setItem('hl_cms', JSON.stringify(D));
       renderDash(); toast('Đã tải dữ liệu từ hl-portfolio-data.json ✓');
       buildAllToolbars(); initWysiwygListeners(); return;
     }
   } catch(e){}
-  D = { blog: [], portfolio: [], lastSaved: null };
+  D = { blog: [], portfolio: [], settings: { colorTheme: 'new' }, lastSaved: null };
   renderDash(); buildAllToolbars(); initWysiwygListeners();
+}
+
+function setColorTheme(theme) {
+  if (!D.settings) D.settings = {};
+  D.settings.colorTheme = theme;
+  document.getElementById('theme-btn-new').classList.toggle('active', theme === 'new');
+  document.getElementById('theme-btn-classic').classList.toggle('active', theme === 'classic');
+  saveAll();
 }
 
 function saveAll() {
@@ -937,6 +960,13 @@ function updateCounts() {
 
 function renderDash() {
   updateCounts();
+  const theme = (D.settings && D.settings.colorTheme) || 'new';
+  const btnNew = document.getElementById('theme-btn-new');
+  const btnClassic = document.getElementById('theme-btn-classic');
+  if (btnNew && btnClassic) {
+    btnNew.classList.toggle('active', theme === 'new');
+    btnClassic.classList.toggle('active', theme === 'classic');
+  }
   const el = document.getElementById('db-blog');
   if (!D.blog.length) { el.innerHTML = '<div class="empty"><div class="empty-icon">📝</div><div class="empty-title">Chưa có bài viết nào</div></div>'; return; }
   el.innerHTML = D.blog.slice(0,4).map(b => `
@@ -1639,7 +1669,7 @@ function handleImport(e) {
       const imp=JSON.parse(ev.target.result);
       if(!imp.blog||!imp.portfolio) throw new Error('invalid');
       if(confirm(`Import ghi đè dữ liệu hiện tại (${D.blog.length} blog, ${D.portfolio.length} dự án). Tiếp tục?`)){
-        D=imp; saveAll(); renderDash(); navigate('dashboard'); toast('Import thành công ✓');
+        D=imp; if(!D.settings) D.settings={colorTheme:'new'}; saveAll(); renderDash(); navigate('dashboard'); toast('Import thành công ✓');
       }
     } catch { toast('File JSON không hợp lệ!',true); }
   };

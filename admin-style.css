@@ -63,6 +63,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .card{background:#fff;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh);overflow:hidden;margin-bottom:16px}
 .card-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
 .card-title{font-weight:700;font-size:13.5px;flex:1}
+.theme-swatch-btn{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;transition:all .15s}
+.theme-swatch-btn:hover{border-color:#94a3b8}
+.theme-swatch-btn.active{border-color:var(--accent,#2563eb);background:#eff6ff;color:var(--accent,#2563eb)}
+.theme-swatch{width:20px;height:20px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.1)}
 .card-body{padding:18px 20px}
 .item-row{display:flex;align-items:center;gap:10px;padding:11px 20px;border-bottom:1px solid #f1f5f9;transition:background .1s;cursor:pointer}
 .item-row:last-child{border-bottom:none}.item-row:hover{background:#f8fafc}

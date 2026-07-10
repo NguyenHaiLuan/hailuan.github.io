@@ -73,83 +73,49 @@
   ],
   "portfolio": [
     {
-      "id": "p001",
-      "color": "5",
+      "id": "p1783586319511",
+      "color": "2",
       "type": {
-        "en": "Landing Page + Ads",
-        "vi": "Landing Page + Quảng cáo"
+        "en": "Facebook Ads",
+        "vi": "Quảng cáo Facebook"
       },
       "title": {
-        "en": "Increase Conversion Rate for a Local Plant Shop",
-        "vi": "Tăng tỷ lệ chuyển đổi cho shop cây cảnh địa phương"
+        "en": "\"Not All Fatigue Comes From Lack of Sleep — There's a Silent Cause Most People Overlook\"",
+        "vi": "\"Không phải lúc nào mệt mỏi cũng do thiếu ngủ — có một nguyên nhân bạn thường bỏ quên\""
       },
-      "meta": "Conversion Optimization • Facebook Ads • Landing Page",
+      "meta": "Copywriting - PAS - EN -VI",
       "brief": {
-        "en": "A local plant shop had stable traffic but low conversion. The messaging was redesigned to remove psychological barriers for beginners.",
-        "vi": "Shop cây cảnh có traffic ổn định nhưng chuyển đổi thấp. Nội dung được viết lại để gỡ bỏ rào cản tâm lý của người mới."
+        "en": "This is a sample copywriting piece written for a hypothetical product: a smart water bottle featuring an LED hydration reminder and a companion app that tracks daily water intake.\n\n**Target audience:** Busy office workers who care about their health but often forget to stay hydrated due to demanding daily schedules.\n\n**Market Awareness Level:** Problem Aware — readers already feel the pain point (midday fatigue, poor focus) but haven't connected it to the right cause, and aren't yet aware of a specific solution.\n\n**Writing goal:** Guide the reader from recognizing a familiar problem (midday fatigue) toward a new perspective (dehydration as the likely cause), then introduce the solution naturally — without overselling — and drive action through a low-commitment offer (a 7-day trial instead of an immediate purchase).",
+        "vi": "Đây là bài copywriting mẫu được viết cho một sản phẩm giả định: bình giữ nhiệt thông minh, tích hợp đèn LED nhắc nhở uống nước và ứng dụng theo dõi lượng nước tiêu thụ hàng ngày.\n\n**Đối tượng mục tiêu:** Nhân viên văn phòng bận rộn, có ý thức về sức khỏe nhưng thường quên uống đủ nước do lịch trình làm việc dày đặc.\n\n**Mức độ nhận thức thị trường (Market Awareness):** Problem Aware — người đọc đã cảm nhận được vấn đề (mệt mỏi, mất tập trung giữa ngày) nhưng chưa liên hệ đúng nguyên nhân, và chưa biết đến giải pháp cụ thể.\n\n**Mục tiêu bài viết:** Dẫn dắt người đọc từ việc nhận diện lại vấn đề quen thuộc (mệt mỏi giữa ngày) sang một góc nhìn mới (nguyên nhân có thể là thiếu nước), từ đó giới thiệu giải pháp một cách tự nhiên, không phô trương, và thúc đẩy hành động thử nghiệm sản phẩm với mức cam kết thấp (dùng thử 7 ngày thay vì mua ngay)."
       },
-      "copyVI": "Bạn không cần biết chăm cây — cây vẫn sống khỏe.\n\nNhững loại cây được chọn lọc dành riêng cho người “hay làm chết cây”.\n\nBạn từng mua cây… nhưng chỉ sau 1–2 tuần, lá bắt đầu vàng? Không phải vì bạn tệ — mà vì bạn đang chọn sai loại cây ngay từ đầu.\n\nChúng tôi chọn sẵn những loại cây:\n\n- Ít cần chăm sóc\n- Sống tốt trong môi trường phòng\n- Phù hợp cho người mới bắt đầu\n\n👉 Bắt đầu với một chậu cây bạn không thể làm chết.",
-      "copyEN": "You don’t need to know how to take care of plants — they will still thrive.\n\nCarefully selected plants for people who 'always kill plants'.\n\nEver bought a plant… and watched it slowly die after a week? It’s not your fault — you just picked the wrong type.\n\nWe select plants that:\n\n- Require minimal care\n- Thrive indoors\n- Are beginner-friendly\n\n👉 Start with a plant you can’t kill.",
-      "breakdownVI": "Hook || Đánh thẳng vào nỗi sợ chăm chết cây\nProblem || Trải nghiệm thất bại quen thuộc\nInsight || Người dùng nghĩ họ không hợp trồng cây\nSolution || Đổi góc nhìn: vấn đề là do chọn sai cây\nCTA || Giảm áp lực mua",
-      "breakdownEN": "Hook || Fear of killing plants\nProblem || Relatable failure\nInsight || Users think they are bad at plant care\nSolution || Wrong plant selection\nCTA || Soft conversion",
+      "copyVI": "**3 giờ chiều. Mắt bạn díu lại. Đầu óc như đang lội trong sương mù.**\n\nBạn tự nhủ: \"Chắc tối qua ngủ không đủ.\" Rồi lại pha thêm một ly cà phê, cố gắng gượng qua nốt buổi chiều.\n\nNhưng có một khả năng bạn chưa từng nghĩ tới: có thể bạn không hề thiếu ngủ. Bạn chỉ đang thiếu nước — mà không hề hay biết.\n\n**Bộ não không giỏi phân biệt \"khát\" và \"mệt\"**\n\nĐây là điều ít ai để ý: khi cơ thể thiếu nước, não bộ không gửi tín hiệu rõ ràng như \"hãy uống nước ngay\". Thay vào đó, nó thường bị hiểu nhầm thành cảm giác uể oải, khó tập trung, hoặc thèm một tách cà phê khác.\n\nKết quả là bạn ngồi cả buổi làm việc, ly nước bên cạnh vẫn còn nguyên, trong khi sự tập trung của bạn cứ tụt dần mà không rõ vì sao.\n\nVấn đề không nằm ở việc bạn không biết uống nước quan trọng. Ai cũng biết điều đó. Vấn đề là giữa hàng trăm việc cần nhớ mỗi ngày, \"uống nước\" luôn là thứ dễ bị bỏ quên nhất — vì nó không tạo ra cảm giác khẩn cấp nào cả.\n\n**Giải pháp không phải là thêm ý chí — mà là một nhắc nhở đúng lúc**\n\nBình nước thông minh được thiết kế cho đúng vấn đề này: một đèn báo nhẹ nhàng nhắc bạn uống nước vào đúng thời điểm bạn dễ quên nhất, cùng ứng dụng theo dõi lượng nước đã uống trong ngày — để bạn không còn phải đoán, mà biết chính xác cơ thể mình đang ở đâu.\n\nKhông cần thay đổi gì lớn trong thói quen của bạn. Chỉ cần để bình nước thông minh làm phần việc mà trí nhớ của bạn thường bỏ sót.\n\n**Thử nghiệm trong 7 ngày**\n\nKhông cần cam kết dài hạn. Chỉ cần 7 ngày để cảm nhận sự khác biệt khi cơ thể bạn được cấp nước đều đặn, đúng lúc.\n\n👉 **Bắt đầu thử thách 7 ngày ngay**",
+      "copyEN": "It's 3 PM. Your eyes feel heavy. Your mind is wrapped in fog.\n\nYou tell yourself: \"I probably didn't sleep enough last night.\" So you brew another cup of coffee, trying to push through the rest of the afternoon.\n\nBut here's something you may have never considered: maybe you're not sleep-deprived at all. Maybe you're simply dehydrated — without even realizing it.\n\nYour brain isn't great at telling \"thirsty\" apart from \"tired\"\n\nHere's what most people don't know: when your body is low on water, your brain doesn't send a clear signal like \"drink water now.\" Instead, that signal often gets misread as sluggishness, poor focus, or a sudden craving for more caffeine.\n\nSo you sit through your workday, water bottle right beside you, still full — while your focus quietly slips away, and you never quite know why.\n\nThe problem isn't that you don't know hydration matters. Everyone knows that. The real issue is that, among the hundred things competing for your attention each day, \"drink water\" is always the easiest to forget — because it never feels urgent.\n\nThe fix isn't more willpower — it's a reminder at the right moment\n\nSmart Water Bottle was built for exactly this problem: a gentle light that reminds you to drink at the exact moments you're most likely to forget, paired with an app that tracks your daily intake — so you're never guessing where you stand.\n\nNo major habit changes required. Just let Smart Water Bottle handle the one thing your memory keeps missing.\n\nTry it for 7 days\n\nNo long-term commitment needed. Just seven days to feel the difference when your body gets consistent, well-timed hydration.\n\n👉 Start your 7-day challenge withIt's 3 PM. Your eyes feel heavy. Your mind is wrapped in fog.\n\nYou tell yourself: \"I probably didn't sleep enough last night.\" So you brew another cup of coffee, trying to push through the rest of the afternoon.\n\nBut here's something you may have never considered: maybe you're not sleep-deprived at all. Maybe you're simply dehydrated — without even realizing it.\n\nYour brain isn't great at telling \"thirsty\" apart from \"tired\"\n\nHere's what most people don't know: when your body is low on water, your brain doesn't send a clear signal like \"drink water now.\" Instead, that signal often gets misread as sluggishness, poor focus, or a sudden craving for more caffeine.\n\nSo you sit through your workday, water bottle right beside you, still full — while your focus quietly slips away, and you never quite know why.\n\nThe problem isn't that you don't know hydration matters. Everyone knows that. The real issue is that, among the hundred things competing for your attention each day, \"drink water\" is always the easiest to forget — because it never feels urgent.\n\nThe fix isn't more willpower — it's a reminder at the right moment\n\nSmart Water Bottle was built for exactly this problem: a gentle light that reminds you to drink at the exact moments you're most likely to forget, paired with an app that tracks your daily intake — so you're never guessing where you stand.\n\nNo major habit changes required. Just let Smart Water Bottle handle the one thing your memory keeps missing.\n\nTry it for 7 days\n\nNo long-term commitment needed. Just seven days to feel the difference when your body gets consistent, well-timed hydration.\n\n👉 Start your 7-day challenge with Smart Water Bottle",
+      "breakdownVI": "Hook || Dựng cảnh cụ thể \"3 giờ chiều\" thay vì mở bằng sản phẩm — tạo đồng cảm tức thì, không đọc như quảng cáo ngay từ dòng đầu\nTwist || \"Có một khả năng bạn chưa từng nghĩ tới\" — phá vỡ giả định quen thuộc (thiếu ngủ), mở curiosity gap buộc đọc tiếp\nP - Problem || Nêu triệu chứng quen thuộc (mệt, mất tập trung 3h chiều) qua trải nghiệm, chưa nhắc nguyên nhân hay sản phẩm\nA - Agitate || Giải thích cơ chế \"não nhầm khát với mệt\" thay vì hù dọa — tăng tin cậy, giữ cảm giác thông tin hữu ích chứ không phải bán hàng\nReframe || \"Không thiếu ý chí, chỉ thiếu nhắc nhở đúng lúc\" — chuyển lỗi từ người đọc sang hoàn cảnh, gỡ cảm giác bị chê trách\nS - Solution || Chỉ nêu 2 tính năng liên quan trực tiếp (đèn nhắc + app) — giữ đúng one idea, không liệt kê tràn lan\nOffer || Dùng thử 7 ngày thay vì mua ngay — mức cam kết thấp, phù hợp người đọc chưa đủ tin tưởng để hành động lớn\nCTA || 1 hành động duy nhất — tránh decision fatigue, tăng tỷ lệ click",
+      "breakdownEN": "Breakdown:\nHook || Sets a concrete scene (\"3 PM\") instead of opening with the product — creates instant relatability before it can feel like an ad\nTwist || \"There's a possibility you've never considered\" — breaks the reader's default assumption (lack of sleep), opens a curiosity gap that pulls them forward\nP - Problem || States a familiar symptom (afternoon fatigue, poor focus) through lived experience, without naming the cause or the product yet\nA - Agitate || Explains the mechanism (\"brain confuses thirst with fatigue\") instead of fear-mongering — builds trust, keeps the tone informative rather than sales-y\nReframe || \"Not a lack of willpower, just a missing reminder\" — shifts blame from the reader to the circumstance, removes the guilt that blocks action\nS - Solution || Highlights only 2 relevant features (reminder light + tracking app) — stays on one idea, avoids listing every spec\nOffer || 7-day trial instead of \"buy now\" — low-commitment ask, matches a reader who isn't ready to trust the product yet\nCTA || Single action only — avoids decision fatigue, keeps conversion intent focused",
       "adPlatforms": [
-        "fb",
-        "insta"
+        "fb"
       ],
       "adVersions": [
         {
           "platform": "fb",
-          "label": "Pain + Twist",
-          "imageLabel": "plant beginner friendly ad",
-          "ctaText": "Chọn cây dễ sống",
-          "linkUrl": "https://mybrand.vn",
+          "label": "Ver 1",
+          "imageLabel": "",
+          "ctaText": "Thử thách ngay",
+          "linkUrl": "halu.com",
           "pageName": "",
-          "primaryText": "Bạn từng mua cây… rồi nhìn nó chết dần?\n\nKhông phải vì bạn tệ.\nBạn chỉ đang chọn sai loại cây.\n\n👉 Bắt đầu với một chậu cây bạn không thể làm chết.",
-          "linkTitle": "",
-          "linkDesc": ""
-        },
-        {
-          "platform": "insta",
-          "label": "Relatable Failure",
-          "imageLabel": "cozy indoor plant lifestyle",
-          "ctaText": "Xem cây phù hợp",
-          "linkUrl": "https://mybrand.vn",
-          "username": "",
-          "caption": "Mình từng làm chết 3 chậu cây trước khi tìm ra loại này 🌿\n\nNếu bạn cũng vậy — đây là mấy loại cây cực dễ sống.\n\nKhông cần kinh nghiệm.\nChỉ cần thích là đủ.\n\n👉 Xem cây phù hợp với bạn"
+          "primaryTextVI": "3 giờ chiều. Mắt díu lại. Đầu óc như lội trong sương mù.\n\nBạn nghĩ do thiếu ngủ. Nhưng có thể... bạn chỉ đang thiếu nước mà không hề hay biết.\n\nNão bộ không giỏi phân biệt \"khát\" và \"mệt\" — nên bạn cứ ngồi cả buổi, ly nước bên cạnh vẫn còn nguyên.\n\nVấn đề không phải bạn thiếu ý chí. Chỉ là bạn thiếu một nhắc nhở đúng lúc.\n\nSmart Water Bottle có đèn báo nhắc uống nước đúng thời điểm bạn dễ quên nhất — không cần thay đổi thói quen, chỉ cần để nó nhắc thay bạn.\n\n👉 Thử 7 ngày, cảm nhận sự khác biệt",
+          "primaryTextEN": "3 PM. Eyes heavy. Mind wrapped in fog.\n\nYou blame it on bad sleep. But maybe... you're just dehydrated, without even knowing it.\n\nYour brain isn't great at telling \"thirsty\" apart from \"tired\" — so you sit through your workday, water bottle still full beside you.\n\nIt's not a lack of willpower. You're just missing a reminder at the right moment.\n\nSmart Water Bottle lights up exactly when you're most likely to forget — no habit change needed, just let it do the remembering for you.\n\n👉 Try 7 days, feel the difference.",
+          "primaryText": "3 PM. Eyes heavy. Mind wrapped in fog.\n\nYou blame it on bad sleep. But maybe... you're just dehydrated, without even knowing it.\n\nYour brain isn't great at telling \"thirsty\" apart from \"tired\" — so you sit through your workday, water bottle still full beside you.\n\nIt's not a lack of willpower. You're just missing a reminder at the right moment.\n\nSmart Water Bottle lights up exactly when you're most likely to forget — no habit change needed, just let it do the remembering for you.\n\n👉 Try 7 days, feel the difference.",
+          "linkTitle": "Mệt mỏi 3 giờ chiều? Có thể không phải do thiếu ngủ",
+          "linkDesc": "Thử thách 7 ngày cùng Smart Water Bottle"
         }
       ],
       "emailSequence": [],
       "results": [],
-      "resultsVI": [
-        {
-          "metric": "+216%",
-          "label": "Tăng tỷ lệ chuyển đổi"
-        },
-        {
-          "metric": "-40%",
-          "label": "Giảm tỷ lệ thoát"
-        },
-        {
-          "metric": "+65%",
-          "label": "Thời gian ở lại trang"
-        }
-      ],
-      "resultsEN": [
-        {
-          "metric": "+216%",
-          "label": "Conversion Rate Increase"
-        },
-        {
-          "metric": "-40%",
-          "label": "Bounce Rate"
-        },
-        {
-          "metric": "+65%",
-          "label": "Time on Page"
-        }
-      ],
+      "resultsVI": [],
+      "resultsEN": [],
       "show": true,
-      "createdAt": "2026-05-14"
+      "createdAt": "2026-07-09"
     },
     {
       "id": "p003",
@@ -280,5 +246,8 @@
       "createdAt": "2026-05-22"
     }
   ],
-  "lastSaved": "2026-06-08T04:35:40.527Z"
+  "settings": {
+    "colorTheme": "classic"
+  },
+  "lastSaved": "2026-07-09T09:05:01.901Z"
 }

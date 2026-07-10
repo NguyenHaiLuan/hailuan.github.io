@@ -5,17 +5,23 @@
 */
 (function () {
 
+  function applyColorTheme(data) {
+    var theme = (data && data.settings && data.settings.colorTheme) || 'new';
+    document.documentElement.classList.toggle('theme-classic', theme === 'classic');
+  }
+
   fetch('hl-portfolio-data.json?t=' + Date.now())
     .then(function(r) { if (!r.ok) throw new Error('not found'); return r.json(); })
     .then(function(data) {
       localStorage.setItem('hl_cms', JSON.stringify(data));
+      applyColorTheme(data);
       renderContent(data);
     })
     .catch(function(err) {
       console.warn('[HL CMS] Fetch failed, falling back to cache:', err);
       var raw = localStorage.getItem('hl_cms');
       if (raw) {
-        try { renderContent(JSON.parse(raw)); } catch(e) { console.warn('[HL CMS] Local cache parse failed:', e); }
+        try { var cached = JSON.parse(raw); applyColorTheme(cached); renderContent(cached); } catch(e) { console.warn('[HL CMS] Local cache parse failed:', e); }
       }
     });
 
